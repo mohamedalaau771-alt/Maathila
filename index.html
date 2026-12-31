@@ -2,7 +2,7 @@
 <html lang="dv" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lfc9Dxk6/syFozBhX/E7a4UKFWtpWewlj3IERlk/ohM='; style-src 'sha256-ncFIWTV/oAus/lrswegx6lymcncmhu7PnwDjCB6nhqw='; font-src data:; img-src 'self' data: blob:; connect-src https: http://127.0.0.1:*; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-AQFHQM3NzzmkoRr2KrYuuqhJA2dnjRY6HPEDjHSGPwE='; style-src 'sha256-yoC5+CeQcR7bmPcPqR5NEJkZzLVXwiFzwdFv9xZSvOI='; font-src data:; img-src 'self' data: blob:; connect-src https: http://127.0.0.1:*; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
@@ -60,7 +60,7 @@ input[dir=ltr]{text-align:left}
 /* frame */
 .page{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav .wrap{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;align-items:center}
+nav .wrap{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:center;padding-inline:8px}
 nav button{display:grid;justify-items:center;align-content:center;min-height:66px;font-size:13px;color:var(--dim);line-height:1.6}
 nav button[aria-current]{color:var(--ink);font-weight:600}
 nav .add{color:var(--ink);font-weight:600}
@@ -109,6 +109,40 @@ nav .add svg{background:var(--hot);color:#10223a;border-radius:50%;width:34px;he
 .row .amt{font-weight:600;font-size:17px}
 .more{display:grid;padding-block:20px}
 
+/* fishing trips */
+.line{display:flex;justify-content:space-between;gap:14px;padding-block:5px}
+.line small,.check small{color:var(--dim);font-size:13px}
+.line.strong{font-weight:600}
+.sums{margin-top:14px;border-top:1.5px solid var(--sky-line);padding-top:8px;max-width:420px}
+.halves{display:grid;gap:26px}
+.yearly .total{font-size:28px;line-height:1.4;letter-spacing:0;margin-top:0}
+.yearly .unit{display:none}
+.yearly .total::after{content:" ރުފިޔާ";font-size:16px;font-weight:500}
+.bar[aria-current]>span:first-child,.bar[aria-current]>bdi{font-weight:600}
+.loss bdi,.loss small{color:var(--bad)}
+.loss .track i{background:var(--bad)}
+@media(min-width:800px){.halves{grid-template-columns:1fr 1fr;gap:56px}.halves>:first-child .total{font-size:56px}.sums{max-width:none}}
+.check.line{font-size:16px;font-weight:400;justify-content:flex-start}
+.check.line input{accent-color:var(--hot)}
+.skip bdi{text-decoration:line-through;opacity:.65}
+.tag{display:inline-block;font-size:13px;line-height:1.7;padding:0 10px;border-radius:99px;background:var(--soft)}
+.tag.due{background:var(--hot);color:#10223a;font-weight:600}
+.row:has(.tag){align-items:start}
+h3{font-size:18px;font-weight:600;margin:22px 0 4px;padding-top:14px;border-top:1px solid var(--line)}
+.result{background:var(--soft);border-radius:14px;padding:10px 16px;margin-block:8px 16px}
+.result h2{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.block{padding-block:6px 14px}
+.kinds{display:grid;gap:6px}
+.fishline{align-items:start;display:grid;grid-template-columns:1fr auto;gap:6px;margin-bottom:6px}
+.three{display:grid;grid-template-columns:3fr 4fr 5fr;gap:8px;align-items:end}
+.three input,.crewline select,.costline input,.costline select{padding-inline:10px}
+.btn.small{min-height:44px;padding-inline:16px;font-size:15px}
+.check .grow{flex:1}
+.costline{display:grid;grid-template-columns:3fr 2fr auto;gap:8px;margin-block:8px;align-items:center}
+.costline.two2{grid-template-columns:1fr auto}
+.crewline{display:grid;grid-template-columns:1fr 78px 78px;gap:8px;align-items:center;margin-block:6px}
+.acts{display:grid;gap:10px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+
 /* settings */
 .item{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:right;padding-block:10px;border-bottom:1px solid var(--line)}
 .off{opacity:.55}
@@ -119,7 +153,7 @@ nav .add svg{background:var(--hot);color:#10223a;border-radius:50%;width:34px;he
 /* dialogs */
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-width:100%;height:100%;max-height:100%;margin:0}
 dialog::backdrop{background:#06121fb3}
-dialog form{min-height:100%;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 20px 0}
+dialog form,.sheet{min-height:100%;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 20px 0}
 .dhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .dhead .icon{margin-inline-end:-10px}
 .foot{position:sticky;bottom:0;margin-top:auto;background:var(--bg);padding-block:8px calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;gap:0 10px}
@@ -193,6 +227,13 @@ const ERRORS = {
   business: "ވިޔަފާރި ޚިޔާރުކުރައްވާ",
   business_taken: "މި ނަމުގައި ވިޔަފާރިއެއް މިހާރުވެސް އެބައޮތް",
   last_business: "މަދުވެގެން އެއް ވިޔަފާރި ހުންނަން ޖެހޭ",
+  crew: "މަދުވެގެން އެއް ފަޅުވެރިއަކު ޚިޔާރުކުރައްވާ",
+  fish: "މަހުގެ ވައްތަރު ޚިޔާރުކުރައްވާ",
+  empty_trip: "މަހުގެ ޢާމްދަނީ ނުވަތަ ޚަރަދެއް ޖައްސަވާ",
+  crew_twice: "މި ނަމުގައި ފަޅުވެރިއަކު މިހާރުވެސް އެބަހުރި",
+  bonus: "އިތުރު ބައިތައް ވެރިފަރާތުގެ ބަޔަށްވުރެ ގިނަ",
+  percent: "އިންސައްތަ ހުންނަންވާނީ 0 އާއި 100 އާ ދެމެދު",
+  trip_paid: "މި ދަތުރުގެ ފައިސާ ބަހާފައިވާތީ ބަދަލެއް ނުގެނެވޭނެ",
   category_name: "ބާވަތުގެ ނަން ލިޔުއްވާ",
   photo: "މި ފޮޓޯއެއް ނުހުޅުވޭ. އެހެން ފޮޓޯއެއް ޚިޔާރުކުރައްވާ",
   too_many_photos: "އެއް ޚަރަދަކަށް އެންމެ ގިނަވެގެން 6 ފޮޓޯ",
@@ -217,6 +258,7 @@ const ICONS = {
   home: "M4 20V10M10 20V4M16 20v-8M22 20H2", list: "M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01",
   gear: "M4 7h10M18 7h2M4 17h2M10 17h10M16 4.5v5M8 14.5v5", plus: "M12 5v14M5 12h14", x: "M6 6l12 12M18 6L6 18",
   right: "M9 5l7 7-7 7", left: "M15 5l-7 7 7 7", camera: "M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7",
+  fish: "M3 12c3-5 9-6 14-2l4-3v10l-4-3c-5 4-11 3-14-2zM8 11h.01",
   receipt: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",
 };
 const add = (node, kids) => {
@@ -248,7 +290,7 @@ const thisMonth = () => today().slice(0, 7);
 const shift = (m, by) => { const [y, n] = m.split("-").map(Number), t = y * 12 + n - 1 + by; return `${Math.floor(t / 12)}-${pad(t % 12 + 1)}`; };
 const monthName = m => `${MONTHS[+m.slice(5) - 1]} ${m.slice(0, 4)}`;
 const dayName = d => { const [y, m, n] = d.split("-").map(Number); return `${DAYS[new Date(y, m - 1, n).getDay()]}، ${n} ${MONTHS[m - 1]} ${y}`; };
-const fmt = laari => (laari / 100).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const fmt = laari => (laari / 100 || 0).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const money = laari => el("bdi", {dir: "ltr"}, fmt(laari));
 const compact = laari => { const r = laari / 100; return r >= 1e6 ? +(r / 1e6).toFixed(1) + "M" : r >= 1e3 ? +(r / 1e3).toFixed(1) + "K" : String(Math.round(r)); };
 const store = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch { return null; } };
@@ -311,6 +353,13 @@ const fetch = async (path, opt) => {
   if (what === "businesses" && post) return rpc("save_business", {...t, p_id: num(id), p_name: body.name, p_active: !!body.active});
   if (what === "users" && post) return rpc("save_user", {...t, p_business: num(body.business), p_id: num(id), p_name: body.name, p_username: body.username, p_password: body.password, p_role: body.role, p_active: !!body.active});
   if (what === "categories" && post) return rpc("save_category", {...t, p_id: num(id), p_name: body.name, p_active: !!body.active});
+  if (what === "trips" && opt.method === "GET") return rpc("trips", {...t, p_month: q.get("month"), p_business: num(q.get("business"))});
+  if (what === "all-trips") return rpc("all_trips", t);
+  if (what === "trip-options") return rpc("trip_options", {...t, p_business: num(q.get("business")), p_id: num(q.get("trip"))});
+  if (what === "trips" && act === "paid") return rpc("save_trip_paid", {...t, p_id: +id, p_paid: body.paid});
+  if (what === "trips" && (opt.method === "DELETE" || act)) return rpc("delete_trip", {...t, p_id: +id, p_restore: !!act});
+  if (what === "trips") return rpc("save_trip", {...t, p_id: num(id), p_data: body});
+  if (what === "crew") return rpc("save_crew", {...t, p_id: +id, p_name: body.name, p_active: !!body.active});
   if (what === "summary") return rpc("summary", {...t, p_business: num(q.get("business")), p_month: q.get("month")});
   if (what === "expenses" && opt.method === "GET") return rpc("expenses", {...t, p_business: num(q.get("business")), p_month: q.get("month"), p_category: num(q.get("category")), p_user: num(q.get("user")), p_q: q.get("q"), p_offset: +q.get("offset") || 0});
   if (what === "expenses" && (opt.method === "DELETE" || act)) return rpc("delete_expense", {...t, p_id: +id, p_restore: !!act});
@@ -322,17 +371,26 @@ const fetch = async (path, opt) => {
   }
   return rpc(what, t);  // me, users, businesses, categories, export
 };
-const saveBackup = async () => {
-  const rows = await api("export");
-  const cell = v => { v = String(v); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; };
-  const csv = [["ތާރީޚު", "ވިޔަފާރި", "ބާވަތް", "ޢަދަދު (ރުފިޔާ)", "ފައިސާ ދެއްކި ގޮތް", "ފިހާރަ ނުވަތަ ފަރާތް", "ތަފްޞީލު", "ރެކޯޑުކުރި ފަރާތް", "ފޮޓޯ"], ...rows.map(r => [...r.slice(0, 4), METHODS[r[4]], ...r.slice(5)])]
-    .map(r => r.map(cell).join(",")).join("\r\n");
-  const file = new File(["\ufeff" + csv], `kharadhu-${today()}.csv`, {type: "text/csv"});
+const saveCsv = async (name, rows) => {
+  const cell = v => { v = String(v); if (/^[=+\-@\t]/.test(v) && !/^-?\d+(\.\d+)?$/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; };
+  const file = new File(["\ufeff" + rows.map(r => r.map(cell).join(",")).join("\r\n")], `${name}-${today()}.csv`, {type: "text/csv"});
   if (!hasMouse && navigator.canShare?.({files: [file]})) { try { await navigator.share({files: [file]}); } catch (x) { if (x.name !== "AbortError") throw new Error(FAIL); } return; }
   const a = el("a", {href: URL.createObjectURL(file), download: file.name});
   document.body.append(a); a.click(); a.remove();
 };
-
+const saveBackup = async () => {
+  const rows = await api("export");
+  await saveCsv("kharadhu", [["ތާރީޚު", "ވިޔަފާރި", "ބާވަތް", "ޢަދަދު (ރުފިޔާ)", "ފައިސާ ދެއްކި ގޮތް", "ފިހާރަ ނުވަތަ ފަރާތް", "ތަފްޞީލު", "ރެކޯޑުކުރި ފަރާތް", "ފޮޓޯ"], ...rows.map(r => [...r.slice(0, 4), METHODS[r[4]], ...r.slice(5)])]);
+};
+// One row for each crew member of each trip.
+const saveTrips = async () => {
+  const n = v => (v / 100).toFixed(2), rows = [["ތާރީޚު", "ދޯނި / ބޯޓު", "މަސް", "ޢާމްދަނީ", "ޚަރަދު", "ވެރިފަރާތަށް", "ފަޅުވެރިޔާ", "ބައި", "އިތުރު ބައި", "ފަޅުވެރިޔާއަށް", "ފައިސާ ބަހައިފި"]];
+  for (const t of await api("all-trips")) {
+    const r = tripResult(t), fish = t.sales.map(x => x.fish + (x.kg ? ` ${x.kg} × ${x.price}` : "")).join("، ");
+    for (const c of r.crew) rows.push([t.trip_on, shopName(t.business_id), fish, n(t.income), n(t.costs), n(r.owner), c.name, c.shares, c.bonus, n(c.pay + c.extra), t.paid ? "އާނ" : "ނޫން"]);
+  }
+  await saveCsv("dhathuru", rows);
+};
 
 /* ---------- typing Dhivehi on an English keyboard ---------- */
 const KEYS = {q: "ް", w: "އ", e: "ެ", r: "ރ", t: "ތ", y: "ޔ", u: "ު", i: "ި", o: "ޮ", p: "ޕ", a: "ަ", s: "ސ", d: "ދ", f: "ފ", g: "ގ", h: "ހ", j: "ޖ", k: "ކ", l: "ލ", z: "ޒ", x: "×", c: "ޗ", v: "ވ", b: "ބ", n: "ނ", m: "މ",
@@ -451,8 +509,9 @@ const draw = () => {
   app.replaceChildren(el("nav", {}, el("div", {class: "wrap"},
     tab("home", "home", "ޚުލާޞާ"), tab("list", "list", "ޚަރަދުތައް"),
     el("button", {type: "button", class: "add", onclick: () => openExpense()}, icon("plus"), "އާ ޚަރަދެއް"),
+    isAdmin() && tab("trips", "fish", "މަސްވެރިކަން"),
     tab("settings", "gear", "ސެޓިންގްސް"))), main);
-  ({home: drawHome, list: drawList, settings: drawSettings})[view](main);
+  ({home: drawHome, list: drawList, trips: drawTrips, settings: drawSettings})[view](main);
 };
 const problem = (box, x, retry) => box.replaceChildren(el("div", {class: "empty"}, el("p", {}, x.message),
   el("button", {type: "button", class: "btn plain", onclick: retry}, "އަލުން މަސައްކަތްކުރައްވާ")));
@@ -654,6 +713,218 @@ const openExpense = x => {
   }
 };
 const refresh = () => { const y = scrollY; draw(); requestAnimationFrame(() => scrollTo(0, y)); };
+
+/* ---------- fishing trips: income and sharing it out ---------- */
+// The Maldivian way: take off the trip's costs, split what is left into the owner's part and the crew's part, then
+// divide the crew's part by shares. Extra shares (keyolhu, bait divers) come out of the owner's part.
+const tripResult = t => {
+  const base = t.costs_from === "owner" ? t.income : t.income - t.costs, left = Math.max(base, 0), all = t.crew.reduce((n, c) => n + c.shares * 2, 0) * t.owner_d;
+  const part = n => all ? Math.floor(left * (t.owner_d - t.owner_n) * n * 2 / all) : 0;
+  const crew = t.crew.map(c => ({...c, pay: part(c.shares), extra: part(c.bonus)})), paid = crew.reduce((n, c) => n + c.pay + c.extra, 0);
+  return {base, one: part(1), crew, paid, owner: t.income - t.costs - paid};
+};
+const toLaari = v => { const n = String(v ?? "").replace(/,/g, "").trim(); return /^(\d{1,9}(\.\d{0,2})?|\.\d{1,2})$/.test(n) ? Math.round(n * 100) : 0; };
+const saleLaari = s => +s.kg && +s.price ? Math.round(s.kg * s.price * 100) : toLaari(s.amount);
+const ruleText = t => t.owner_d === 3 ? "3 ބައި" : t.owner_d === 2 ? "2 ބައި" : `${+(t.owner_n / t.owner_d * 100).toFixed(1)}%`;
+const sharesText = n => n === .5 ? "ދެބައިކުޅަ އެއްބައި" : String(n);
+const line = (label, value, cls) => el("p", {class: "line " + (cls || "")}, el("span", {}, label), typeof value === "number" ? money(value) : value);
+const shopName = id => shops.find(s => s.id === id)?.name || "";
+const tripLines = t => {
+  const r = tripResult(t), extra = r.crew.reduce((n, c) => n + c.extra, 0), late = t.costs_from === "owner";
+  return [
+    line("މަހުގެ ޢާމްދަނީ", t.income), !late && line("ދަތުރުގެ ޚަރަދު", -t.costs), !late && line("ބަހަން ހުރި ޢަދަދު", r.base, "strong"),
+    el("h2", {}, "ވެރިފަރާތް"), line(`ދޯނީގެ ވެރިފަރާތުގެ ބައި (${ruleText(t)})`, r.owner + extra + (late ? t.costs : 0)),
+    extra > 0 && line("އިތުރު ބައިތައް", -extra), late && line("ދަތުރުގެ ޚަރަދު", -t.costs), line("ވެރިފަރާތަށް ލިބޭ", r.owner, "strong owner"),
+    r.crew.length > 0 && el("h2", {}, "ފަޅުވެރިން"), r.crew.length > 0 && line("އެއް ބަޔަކަށް ޖެހޭ", r.one),
+    r.crew.map(c => line(el("span", {}, c.name, el("small", {}, c.shares !== 1 && ` ${sharesText(c.shares)} ބައި`, c.bonus > 0 && ` + ${sharesText(c.bonus)} އިތުރު`)), c.pay + c.extra, "pay")),
+    r.crew.length > 0 && line("ފަޅުވެރިންގެ ޖުމްލަ", r.paid, "strong"),
+    r.base < 0 && el("p", {class: "dim"}, "ޚަރަދު ޢާމްދަނީއަށްވުރެ ގިނަ. ގެއްލުން އުފުލަނީ ވެރިފަރާތުން."),
+  ];
+};
+
+// Whether the month's and year's profit also take off expenses that belong to no trip.
+let withOthers = true;
+try { withOthers = localStorage.getItem("kharadhu-others") !== "no"; } catch {}
+const drawTrips = async main => {
+  const mine = ++run;
+  let s;
+  try { s = await api(`trips?month=${month}&business=${shop}`); }
+  catch (x) { if (mine === run && me) problem(main, x, () => drawTrips(main)); return; }
+  if (mine !== run || !main.isConnected) return;
+  // The whole calendar year of the month being viewed, up to now.
+  const year = month.slice(0, 4), gain = m => m.income - m.crew - m.costs - (withOthers ? m.others : 0), all = k => s.year.reduce((n, m) => n + m[k], 0);
+  const yearNet = s.year.reduce((n, m) => n + gain(m), 0), tall = Math.max(...s.year.map(m => Math.abs(gain(m))), 1);
+  const move = m => { month = m; drawTrips(main); }, net = gain(s), most = Math.max(...s.people.map(p => p.total), 1);
+  const others = (id, value) => {
+    const l = check(id, "އެހެން ޚަރަދު", withOthers), i = l.querySelector("input");
+    l.classList.add("line"); l.classList.toggle("skip", !withOthers);
+    l.append(el("span", {class: "grow"}), money(-value));
+    i.addEventListener("change", async () => { withOthers = i.checked; try { localStorage.setItem("kharadhu-others", withOthers ? "yes" : "no"); } catch {} await drawTrips(main); $(id)?.focus(); });
+    return l;
+  };
+  main.replaceChildren(
+    el("section", {class: "band"}, el("div", {class: "wrap"}, shopTabs(() => drawTrips(main)),
+      el("div", {class: "stepper"},
+        el("button", {type: "button", class: "icon", "aria-label": monthName(shift(month, -1)), onclick: () => move(shift(month, -1))}, icon("right")),
+        el("h1", {}, monthName(month)),
+        el("button", {type: "button", class: "icon", "aria-label": monthName(shift(month, 1)), disabled: month >= thisMonth(), onclick: () => move(shift(month, 1))}, icon("left"))),
+      el("div", {class: "halves"},
+        el("div", {}, el("p", {}, `${MONTHS[+month.slice(5) - 1]} މަހުގެ ${net < 0 ? "ގެއްލުން" : "ސާފު ފައިދާ"}`), el("p", {class: "total"}, money(Math.abs(net))), el("p", {class: "unit"}, "ރުފިޔާ"),
+          el("div", {class: "sums"}, line("މަހުގެ ޢާމްދަނީ", s.income), line("ފަޅުވެރިންނަށް", -s.crew), line("ދަތުރުތަކުގެ ޚަރަދު", -s.costs), others("others-month", s.others))),
+        el("div", {class: "yearly"}, el("p", {}, `${year} ވަނަ އަހަރުގެ ${yearNet < 0 ? "ގެއްލުން" : "ސާފު ފައިދާ"}`), el("p", {class: "total"}, money(Math.abs(yearNet))), el("p", {class: "unit"}, "ރުފިޔާ"),
+          el("div", {class: "sums"}, line("މަހުގެ ޢާމްދަނީ", all("income")), line("ފަޅުވެރިންނަށް", -all("crew")), line("ދަތުރުތަކުގެ ޚަރަދު", -all("costs")), others("others-year", all("others"))))))),
+    el("div", {class: "wrap cols"},
+      el("section", {}, el("div", {class: "head"}, el("h2", {}, "ދަތުރުތައް"), el("button", {type: "button", class: "btn hot", onclick: () => openTripForm()}, icon("plus"), "އާ ދަތުރެއް")),
+        s.items.length ? s.items.map(t => el("button", {type: "button", class: "row", onclick: () => openTrip(t)}, el("span", {class: "nopic"}, icon("fish")),
+          el("span", {}, el("strong", {}, dayName(t.trip_on).split("، ")[1].replace(/ \d+$/, "")),
+            el("span", {class: "dim"}, [!shop && shops.length > 1 && shopName(t.business_id), t.sales.map(x => x.fish).join("، ")].filter(Boolean).join("، ")),
+            el("span", {class: "tag" + (t.paid ? "" : " due")}, t.paid ? "ފައިސާ ބަހައިފި" : "ފައިސާއެއް ނުބަހާ")),
+          el("span", {class: "amt"}, money(t.income))))
+          : el("div", {class: "empty"}, icon("fish"), el("p", {}, "މި މަހު އެއްވެސް ދަތުރެއް ރެކޯޑުކޮށްފައެއް ނެތް")),
+        el("p", {class: "more"}, el("button", {type: "button", class: "btn plain", onclick: async e => { const b = e.currentTarget; b.disabled = true; try { await saveTrips(); } catch (x) { toast(x.message); } b.disabled = false; }}, "ހުރިހާ ދަތުރެއް ޑައުންލޯޑުކުރައްވާ (Excel)"))),
+      el("section", {}, el("h2", {}, `${year} ގެ ފައިދާ މަހުން މަހަށް`), [...s.year].reverse().map(m => {
+        const i = el("i"), g = gain(m);
+        i.style.width = g ? Math.max(Math.abs(g) / tall * 100, 1) + "%" : "0";
+        return el("button", {type: "button", class: "bar" + (g < 0 ? " loss" : ""), "aria-current": m.month === month && "true", onclick: () => { move(m.month); scrollTo(0, 0); }},
+          el("span", {}, MONTHS[+m.month.slice(5) - 1], g < 0 && el("small", {}, " ގެއްލުން")), money(g), el("span", {class: "track"}, i));
+      })),
+      s.people.length > 0 && el("section", {}, el("h2", {}, "މަހު ފަޅުވެރިންނަށް ލިބޭ"), s.people.map(p => {
+        const i = el("i");
+        i.style.width = Math.max(p.total / most * 100, 1) + "%";
+        return el("button", {type: "button", class: "bar", onclick: () => openCrew(p)}, el("span", {}, p.name), money(p.total), el("span", {class: "track"}, i));
+      }))));
+};
+const openCrew = p => {
+  const name = input("k-name", {maxlength: 60, "data-dv": true, value: p.name}), active = check("k-active", "އާ ދަތުރުތަކުގައި ދައްކަންވީ", p.active);
+  openForm({title: "ފަޅުވެރިޔާގެ މަޢުލޫމާތު", parts: [field("ނަން", name, keyboardButton()), active], save: async () => {
+    await api("crew/" + p.id, {name: name.value, active: active.querySelector("input").checked});
+    toast("ރައްކާކުރެވިއްޖެ"); refresh();
+  }});
+};
+
+/* one saved trip */
+const tripText = t => {
+  const r = tripResult(t), rf = n => fmt(n) + " ރުފިޔާ";
+  return [`${shopName(t.business_id)}، ${dayName(t.trip_on)}`, ...t.sales.map(s => `${s.fish}${s.kg ? ` ${s.kg} ކިލޯ` : ""}: ${rf(s.laari)}`), `ޢާމްދަނީ: ${rf(t.income)}`, `ޚަރަދު: ${rf(t.costs)}`,
+    `ވެރިފަރާތަށް: ${rf(r.owner)}`, "", ...r.crew.map(c => `${c.name}: ${rf(c.pay + c.extra)}`)].join("\n");
+};
+const openTrip = t => {
+  const err = el("p", {class: "error", role: "alert"}), title = "ދަތުރުގެ ޙިސާބު";
+  const act = (label, cls, run) => el("button", {type: "button", class: "btn " + cls, onclick: async e => {
+    const b = e.currentTarget; b.disabled = true; err.textContent = "";
+    try { await run(); } catch (x) { err.textContent = x.message; } b.disabled = false;
+  }}, label);
+  const d = el("dialog", {"aria-label": title}, el("div", {class: "sheet"},
+    el("div", {class: "dhead"}, el("h2", {}, title), el("button", {type: "button", class: "icon", "aria-label": "ބަންދުކުރައްވާ", onclick: () => d.close()}, icon("x"))),
+    el("p", {class: "dim"}, `${shopName(t.business_id)}، ${dayName(t.trip_on)}`), t.details && el("p", {}, t.details),
+    el("div", {class: "result"}, t.sales.map(s => line(el("span", {}, s.fish, el("small", {}, s.kg ? ` ${s.kg} × ${s.price}` : "")), s.laari)), t.cost_items.map(c => line(c.category, -c.laari, "dim")), tripLines(t)),
+    err, el("div", {class: "acts"},
+      act(t.paid ? "ފައިސާ ނުބަހާކަމަށް ބަދަލުކުރައްވާ" : "ފައިސާ ބަހައިފިން", t.paid ? "plain" : "hot", async () => { await api(`trips/${t.id}/paid`, {paid: !t.paid}); d.close(); toast("ރައްކާކުރެވިއްޖެ"); refresh(); }),
+      act("ޙިސާބު ކޮޕީކުރައްވާ", "plain", async () => { try { await navigator.clipboard.writeText(tripText(t)); toast("ކޮޕީކުރެވިއްޖެ"); } catch { throw new Error("ކޮޕީއެއް ނުކުރެވުނު"); } }),
+      !t.paid && act("ބަދަލުކުރައްވާ", "plain", async () => { d.close(); openTripForm(t); }),
+      !t.paid && act("ފޮހެލައްވާ", "danger", async () => {
+        await api("trips/" + t.id, undefined, "DELETE"); d.close(); refresh();
+        toast("ފޮހެވިއްޖެ", "އަނބުރާ ގެންނަވާ", async () => { try { await api(`trips/${t.id}/restore`, {}); refresh(); } catch (e) { toast(e.message); } });
+      }))));
+  d.addEventListener("close", () => d.remove());
+  document.body.append(d);
+  d.showModal();
+};
+
+/* add or edit a trip */
+const FISH = ["ކަޅުބިލަމަސް", "ލައްޓި", "ކަންނެލި", "ރާގޮނޑި", "ފަރުމަސް"];
+const openTripForm = async t => {
+  const slot = "trip-" + me.id;
+  let s = null;
+  if (!t) try { s = JSON.parse(store(slot)); } catch {}
+  s ||= t ? {business_id: t.business_id, trip_on: t.trip_on, details: t.details, sales: t.sales.map(x => ({...x, kg: x.kg || "", price: x.price || "", amount: (x.laari / 100).toFixed(2)})), expense_ids: t.cost_items.map(c => c.id), new_costs: [],
+      rule: [2, 3].includes(t.owner_d) ? `1/${t.owner_d}` : "custom", percent: String(+(t.owner_n / t.owner_d * 100).toFixed(1)), costs_from: t.costs_from, crew: t.crew.map(c => ({...c, on: true}))}
+    : {business_id: shop ? +shop : openShops().length === 1 ? openShops()[0].id : "", trip_on: today(), details: "", sales: [{fish: FISH[0], kg: "", price: "", amount: ""}], expense_ids: null, new_costs: [], rule: "", percent: "", costs_from: "", crew: null,
+      key: Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, "0")).join("")};
+  let costs = [], seq = 0, kinds = [...FISH];
+  const box = {sales: el("div"), costs: el("div"), crew: el("div"), result: el("div", {class: "result"})};
+  const numbers = () => {
+    const [n, d] = s.rule === "custom" ? [Math.round((+s.percent || 0) * 10), 1000] : (s.rule || "1/3").split("/").map(Number);
+    return {income: s.sales.reduce((a, x) => a + saleLaari(x), 0), costs: costs.filter(c => (s.expense_ids || []).includes(c.id)).reduce((a, c) => a + c.laari, 0) + s.new_costs.reduce((a, c) => a + toLaari(c.amount), 0),
+      owner_n: n, owner_d: d, costs_from: s.costs_from || "total", crew: (s.crew || []).filter(c => c.on)};
+  };
+  const changed = () => { if (!t) store(slot, JSON.stringify(s)); box.result.replaceChildren(); add(box.result, [tripLines(numbers())]); };
+  const bind = (id, o, k, props = {}, after) => input(id, {...props, value: o[k] ?? "", oninput: e => { o[k] = e.target.value; after?.(); changed(); }});
+  const drop = (label, run) => el("button", {type: "button", class: "icon", "aria-label": label, onclick: run}, icon("x"));
+  const more = (label, run) => el("button", {type: "button", class: "btn plain small", onclick: run}, icon("plus"), label);
+  const pickNumber = (label, o, k, list) => { const i = select(`${k}-${++seq}`, list.map(v => [v, v === 0 ? "-" : v]), o[k], {"aria-label": label}); i.addEventListener("change", () => { o[k] = +i.value; changed(); }); return i; };
+
+  const drawSales = () => box.sales.replaceChildren(...s.sales.map((x, i) => {
+    const total = bind(`sale-total-${i}`, x, "amount", {dir: "ltr", inputmode: "decimal", placeholder: "0.00", "aria-label": "ޖުމްލަ"});
+    const sum = () => { if (+x.kg && +x.price) { x.amount = (saleLaari(x) / 100).toFixed(2); total.value = x.amount; } total.readOnly = !!(+x.kg && +x.price); };
+    const n = (id, k, label) => el("div", {}, el("label", {for: id}, label), bind(id, x, k, {dir: "ltr", inputmode: "decimal"}, sum));
+    sum();
+    // Pick a kind of fish, or write one that isn't listed; a written one is listed from the next trip on.
+    const own = bind(`sale-own-${i}`, x, "fish", {maxlength: 40, "data-dv": true, placeholder: "މަހުގެ ނަން", "aria-label": "މަހުގެ ނަން"});
+    const kind = select(`sale-fish-${i}`, [["", "މަހުގެ ވައްތަރު ޚިޔާރުކުރައްވާ"], ...new Set([...kinds, ...(x.fish && !x.own ? [x.fish] : [])])].map(f => typeof f === "string" ? [f, f] : f).concat([["new", "+ އަމިއްލައަށް ލިޔުއްވާ"]]), x.own ? "new" : x.fish, {"aria-label": "މަހުގެ ވައްތަރު"});
+    own.hidden = !x.own;
+    kind.addEventListener("change", () => { x.own = kind.value === "new"; x.fish = x.own ? "" : kind.value; own.value = ""; own.hidden = !x.own; if (x.own) own.focus(); changed(); });
+    return el("div", {class: "block"}, el("div", {class: "fishline"}, el("div", {class: "kinds"}, kind, own), s.sales.length > 1 && drop("ފޮހެލައްވާ", () => { s.sales.splice(i, 1); drawSales(); changed(); })),
+      el("div", {class: "three"}, n(`sale-kg-${i}`, "kg", "ކިލޯ"), n(`sale-price-${i}`, "price", "ކިލޯއެއްގެ އަގު"), el("div", {}, el("label", {for: total.id}, "ޖުމްލަ"), total)));
+  }), more("އެހެން މަހެއް", () => { s.sales.push({fish: "", kg: "", price: "", amount: ""}); drawSales(); changed(); }));
+
+  // Shows the expenses from around the trip first; the rest are one tap away.
+  let everyCost = false;
+  const near = c => { const days = (new Date(c.spent_on) - new Date(s.trip_on)) / 864e5; return s.expense_ids.includes(c.id) || (days >= -7 && days <= 2); };
+  const drawCosts = () => box.costs.replaceChildren(
+    ...costs.filter(c => everyCost || near(c)).map(c => { const l = check("cost-" + c.id, "", s.expense_ids.includes(c.id)), i = l.querySelector("input"); i.addEventListener("change", () => { s.expense_ids = i.checked ? [...s.expense_ids, c.id] : s.expense_ids.filter(x => x !== c.id); changed(); });
+      l.append(el("span", {class: "grow"}, c.category, el("small", {}, ` ${+c.spent_on.slice(8)} ${MONTHS[+c.spent_on.slice(5, 7) - 1]}${c.vendor ? "، " + c.vendor : ""}`)), money(c.laari)); return l; }),
+    ...s.new_costs.map((c, i) => { const p = select("newcost-cat-" + i, [["", "ބާވަތް"], ...cats.filter(k => k.active).map(k => [k.id, k.name])], c.category_id, {"aria-label": "ބާވަތް"}); p.addEventListener("change", () => { c.category_id = p.value; changed(); });
+      return el("div", {class: "costline"}, p, bind("newcost-amount-" + i, c, "amount", {dir: "ltr", inputmode: "decimal", placeholder: "0.00", "aria-label": "ޢަދަދު"}), drop("ފޮހެލައްވާ", () => { s.new_costs.splice(i, 1); drawCosts(); changed(); })); }),
+    ...(everyCost || costs.every(near) ? [] : [el("button", {type: "button", class: "btn plain small", onclick: () => { everyCost = true; drawCosts(); }}, "ކުރީގެ ޚަރަދުތައްވެސް ދައްކަވާ")]), " ",
+    more("އާ ޚަރަދެއް", () => { s.new_costs.push({category_id: "", amount: ""}); drawCosts(); changed(); }));
+
+  const drawCrew = () => {
+    const name = input("crew-new", {maxlength: 60, "data-dv": true, placeholder: "އާ ފަޅުވެރިއެއްގެ ނަން", "aria-label": "އާ ފަޅުވެރިއެއްގެ ނަން"});
+    const put = () => { const v = name.value.trim(); if (v) { s.crew.push({crew_id: null, name: v, on: true, shares: 1, bonus: 0}); drawCrew(); changed(); } };
+    name.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); put(); } });
+    box.crew.replaceChildren(el("div", {class: "crewline dim"}, el("span", {}, "ނަން"), el("span", {}, "ބައި"), el("span", {}, "އިތުރު")),
+      ...s.crew.map((c, i) => { const l = check("crew-" + i, c.name, c.on), k = l.querySelector("input"); k.addEventListener("change", () => { c.on = k.checked; changed(); });
+        return el("div", {class: "crewline"}, l, pickNumber("ބައި: " + c.name, c, "shares", [.5, 1, 1.5, 2]), pickNumber("އިތުރު ބައި: " + c.name, c, "bonus", [0, .5, 1, 1.5, 2])); }),
+      el("div", {class: "costline two2"}, name, el("button", {type: "button", class: "btn plain", onclick: put}, icon("plus"), "އިތުރުކުރައްވާ")));
+  };
+
+  const rule = select("rule", [["1/3", "3 ބައި: ވެރިފަރާތަށް 1، ފަޅުވެރިންނަށް 2"], ["1/2", "2 ބައި: ވެރިފަރާތަށް 1، ފަޅުވެރިންނަށް 1"], ["custom", "އެހެން އިންސައްތައެއް"]], "1/3");
+  const percent = field("ވެރިފަރާތުގެ އިންސައްތަ (%)", bind("percent", s, "percent", {dir: "ltr", inputmode: "decimal"}));
+  const from = select("costs-from", [["total", "ބެހުމުގެ ކުރިން، ޖުމްލަ ޢާމްދަނީން"], ["owner", "ހަމައެކަނި ވެރިފަރާތުގެ ބަޔުން"]], "total");
+  rule.addEventListener("change", () => { s.rule = rule.value; percent.hidden = s.rule !== "custom"; changed(); });
+  from.addEventListener("change", () => { s.costs_from = from.value; changed(); });
+
+  // Crew, open costs and the usual split all depend on which boat it is.
+  const load = async fresh => {
+    if (!s.business_id) { costs = []; s.crew ||= []; s.expense_ids ||= []; }
+    else {
+      const o = await api(`trip-options?business=${s.business_id}${t ? "&trip=" + t.id : ""}`);
+      costs = o.expenses; kinds = [...new Set([...FISH, ...o.fish])];
+      if (fresh || !s.crew) s.crew = o.crew.map(c => ({crew_id: c.id, name: c.name, on: !t && c.last, shares: c.shares, bonus: c.bonus}));
+      else for (const c of o.crew) if (!s.crew.some(x => x.crew_id === c.id)) s.crew.push({crew_id: c.id, name: c.name, on: false, shares: c.shares, bonus: c.bonus});
+      if (fresh || !s.rule) { s.rule = o.rule; s.percent = o.percent; s.costs_from = o.costs_from; }
+      s.expense_ids = fresh || !s.expense_ids ? [] : s.expense_ids.filter(id => costs.some(c => c.id === id));
+    }
+    rule.value = s.rule || "1/3"; percent.hidden = s.rule !== "custom"; percent.querySelector("input").value = s.percent; from.value = s.costs_from || "total";
+    drawSales(); drawCosts(); drawCrew(); changed();
+  };
+  const place = select("trip-business", [["", "ޚިޔާރުކުރައްވާ"], ...openShops().map(x => [x.id, x.name])], s.business_id, {disabled: !!t});
+  place.addEventListener("change", () => { s.business_id = +place.value || ""; load(true).catch(x => toast(x.message)); });
+  try { await load(false); } catch (x) { toast(x.message); return; }
+  openForm({
+    title: t ? "ދަތުރު ބަދަލުކުރުން" : "އާ ދަތުރެއް",
+    parts: [
+      el("div", {class: openShops().length > 1 ? "two" : ""}, openShops().length > 1 && field("ދޯނި / ބޯޓު", place), field("ތާރީޚު", bind("trip-date", s, "trip_on", {type: "date", max: today()}, () => { if (s.trip_on) drawCosts(); }))),
+      el("h3", {}, "މަހުގެ ޢާމްދަނީ"), box.sales,
+      el("h3", {}, "ދަތުރުގެ ޚަރަދު"), el("p", {class: "dim"}, "ތެޔޮ، އައިސް، ކެއުން ފަދަ މި ދަތުރުގެ ޚަރަދުތައް ފާހަގަޖައްސަވާ"), box.costs,
+      el("h3", {}, "ފަޅުވެރިން"), el("p", {class: "dim"}, "އިތުރު ބައި (މިސާލަކަށް ކެޔޮޅަށް) ދެވެނީ ވެރިފަރާތުގެ ބަޔުން"), box.crew,
+      el("h3", {}, "ބަހާ ގޮތް"), field("ބައިތައް", rule), percent, field("ޚަރަދު ކަނޑާ ގޮތް", from), field("ނޯޓު", bind("trip-note", s, "details", {maxlength: 300, "data-dv": true}), keyboardButton()),
+      el("h3", {}, "ނަތީޖާ"), box.result],
+    save: async () => { await api("trips" + (t ? "/" + t.id : ""), {...s, ...numbers(), sales: s.sales, crew: s.crew.filter(c => c.on)}); if (!t) store(slot, null); toast("ރައްކާކުރެވިއްޖެ"); month = s.trip_on.slice(0, 7); refresh(); },
+    onclose: () => { if (!t) store(slot, null); },
+  });
+};
 
 /* ---------- settings ---------- */
 const drawSettings = main => {
