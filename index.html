@@ -2,7 +2,7 @@
 <html lang="dv" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CB+gSSscTZlri4kguJldQ130lXysG9ZdzKk/n5byfxg='; style-src 'sha256-p73lbNPb9Du0Cpe2JoeyR0xMw1lEJZkPps3qlvxZR5U='; font-src data:; img-src 'self' data: blob:; connect-src https: http://127.0.0.1:*; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lfc9Dxk6/syFozBhX/E7a4UKFWtpWewlj3IERlk/ohM='; style-src 'sha256-ncFIWTV/oAus/lrswegx6lymcncmhu7PnwDjCB6nhqw='; font-src data:; img-src 'self' data: blob:; connect-src https: http://127.0.0.1:*; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
@@ -86,6 +86,12 @@ nav .add svg{background:var(--hot);color:#10223a;border-radius:50%;width:34px;he
 .track i{display:block;height:100%;border-radius:5px;background:var(--bar)}
 .empty{text-align:center;padding:44px 20px;display:grid;justify-items:center;gap:10px}
 .empty>svg{width:52px;height:52px;stroke-width:1.4;color:var(--bar)}
+
+/* businesses */
+.shops{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 8px;padding:4px 20px;scrollbar-width:none}
+.shops::-webkit-scrollbar{display:none}
+.shops button{flex:none;padding:2px 18px;border-radius:99px;border:1.5px solid var(--sky-line);font-weight:600}
+.shops [aria-pressed=true]{background:var(--on-sky);color:var(--sky);border-color:var(--on-sky)}
 
 /* list */
 .top{background:var(--sky);color:var(--on-sky);padding-block:calc(16px + env(safe-area-inset-top)) 18px}
@@ -184,6 +190,9 @@ const ERRORS = {
   amount: "ޢަދަދު ރަނގަޅަށް ޖައްސަވާ. މިސާލު: 1250.50",
   date: "ތާރީޚު ރަނގަޅެއް ނޫން",
   category: "ބާވަތެއް ޚިޔާރުކުރައްވާ",
+  business: "ވިޔަފާރި ޚިޔާރުކުރައްވާ",
+  business_taken: "މި ނަމުގައި ވިޔަފާރިއެއް މިހާރުވެސް އެބައޮތް",
+  last_business: "މަދުވެގެން އެއް ވިޔަފާރި ހުންނަން ޖެހޭ",
   category_name: "ބާވަތުގެ ނަން ލިޔުއްވާ",
   photo: "މި ފޮޓޯއެއް ނުހުޅުވޭ. އެހެން ފޮޓޯއެއް ޚިޔާރުކުރައްވާ",
   too_many_photos: "އެއް ޚަރަދަކަށް އެންމެ ގިނަވެގެން 6 ފޮޓޯ",
@@ -196,7 +205,7 @@ const ERRORS = {
   setup_code: "ސެޓަޕް ކޯޑު ރަނގަޅެއް ނޫން ނުވަތަ މުއްދަތު ހަމަވެއްޖެ",
   password_long: "ޕާސްވޯޑް މާ ދިގު",
   wrong_password: "މިހާރުގެ ޕާސްވޯޑް ރަނގަޅެއް ނޫން",
-  super_only: "އެޑްމިނުންގެ އެކައުންޓުތަކަށް ބަދަލު ގެނެވޭނީ ހަމައެކަނި ސުޕަރ އެޑްމިނަށް",
+  super_only: "މި ބަދަލު ގެނެވޭނީ ހަމައެކަނި ސުޕަރ އެޑްމިނަށް",
   own_account: "އަމިއްލަ އެކައުންޓުގެ މި ބަދަލު މިތަނުން ނުގެނެވޭނެ",
   missing: "މި ރެކޯޑެއް ނުފެނުނު",
   forbidden: "މިކަން ކުރުމުގެ ހުއްދައެއް ނެތް",
@@ -299,10 +308,11 @@ const fetch = async (path, opt) => {
   if (!token) return {ok: false, json: async () => ({error: "login"})};
   if (what === "logout") { try { await rpc("logout", t); } finally { setToken(null); photos.clear(); } return {ok: true, json: async () => ({})}; }
   if (what === "password") return rpc("password", {...t, p_current: body.current, p_new: body.new});
-  if (what === "users" && post) return rpc("save_user", {...t, p_id: num(id), p_name: body.name, p_username: body.username, p_password: body.password, p_role: body.role, p_active: !!body.active});
+  if (what === "businesses" && post) return rpc("save_business", {...t, p_id: num(id), p_name: body.name, p_active: !!body.active});
+  if (what === "users" && post) return rpc("save_user", {...t, p_business: num(body.business), p_id: num(id), p_name: body.name, p_username: body.username, p_password: body.password, p_role: body.role, p_active: !!body.active});
   if (what === "categories" && post) return rpc("save_category", {...t, p_id: num(id), p_name: body.name, p_active: !!body.active});
-  if (what === "summary") return rpc("summary", {...t, p_month: q.get("month")});
-  if (what === "expenses" && opt.method === "GET") return rpc("expenses", {...t, p_month: q.get("month"), p_category: num(q.get("category")), p_user: num(q.get("user")), p_q: q.get("q"), p_offset: +q.get("offset") || 0});
+  if (what === "summary") return rpc("summary", {...t, p_business: num(q.get("business")), p_month: q.get("month")});
+  if (what === "expenses" && opt.method === "GET") return rpc("expenses", {...t, p_business: num(q.get("business")), p_month: q.get("month"), p_category: num(q.get("category")), p_user: num(q.get("user")), p_q: q.get("q"), p_offset: +q.get("offset") || 0});
   if (what === "expenses" && (opt.method === "DELETE" || act)) return rpc("delete_expense", {...t, p_id: +id, p_restore: !!act});
   if (what === "expenses") {
     const f = opt.body, data = Object.fromEntries([...f].filter(([k]) => k !== "photos" && k !== "remove")), added = [];
@@ -310,12 +320,12 @@ const fetch = async (path, opt) => {
     catch { return {ok: false, json: async () => ({error: "photo"})}; }
     return rpc("save_expense", {...t, p_id: num(id), p_data: data, p_photos: added, p_remove: (f.get("remove") || "").split(",").filter(Boolean).map(Number)});
   }
-  return rpc(what, t);  // me, users, categories, export
+  return rpc(what, t);  // me, users, businesses, categories, export
 };
 const saveBackup = async () => {
   const rows = await api("export");
   const cell = v => { v = String(v); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; };
-  const csv = [["ތާރީޚު", "ބާވަތް", "ޢަދަދު (ރުފިޔާ)", "ފައިސާ ދެއްކި ގޮތް", "ފިހާރަ ނުވަތަ ފަރާތް", "ތަފްޞީލު", "ރެކޯޑުކުރި ފަރާތް", "ފޮޓޯ"], ...rows.map(r => [...r.slice(0, 3), METHODS[r[3]], ...r.slice(4)])]
+  const csv = [["ތާރީޚު", "ވިޔަފާރި", "ބާވަތް", "ޢަދަދު (ރުފިޔާ)", "ފައިސާ ދެއްކި ގޮތް", "ފިހާރަ ނުވަތަ ފަރާތް", "ތަފްޞީލު", "ރެކޯޑުކުރި ފަރާތް", "ފޮޓޯ"], ...rows.map(r => [...r.slice(0, 4), METHODS[r[4]], ...r.slice(5)])]
     .map(r => r.map(cell).join(",")).join("\r\n");
   const file = new File(["\ufeff" + csv], `kharadhu-${today()}.csv`, {type: "text/csv"});
   if (!hasMouse && navigator.canShare?.({files: [file]})) { try { await navigator.share({files: [file]}); } catch (x) { if (x.name !== "AbortError") throw new Error(FAIL); } return; }
@@ -381,7 +391,7 @@ const openForm = ({title, parts, button = "ރައްކާކުރައްވާ", danger
 };
 
 /* ---------- state and frame ---------- */
-let me = null, cats = [], people = [], view = "home", month = thisMonth(), run = 0;
+let me = null, cats = [], people = [], shops = [], shop = "", view = "home", month = thisMonth(), run = 0;
 let filter = {month, category: "", user: "", q: ""};
 const isSuper = () => me?.role === "super", isAdmin = () => isSuper() || me?.role === "admin";
 const app = $("app");
@@ -421,9 +431,19 @@ const enter = async () => {
   if (store("draft-" + me.id)) openExpense();  // the phone closed the page while the camera was open
 };
 const loadLists = async () => {
-  [cats, people] = await Promise.all([api("categories"), isAdmin() ? api("users") : []]);
+  [cats, people, shops] = await Promise.all([api("categories"), isAdmin() ? api("users") : [], api("businesses")]);
+  try { shop = localStorage.getItem("kharadhu-business") || ""; } catch {}
+  if (!openShops().some(s => String(s.id) === shop)) shop = "";
 };
 
+const openShops = () => shops.filter(s => s.active);
+// The row of businesses at the top of a page: everything together, or one at a time.
+const shopTabs = change => {
+  if (openShops().length < 2) return null;
+  const pick = id => { shop = id; try { localStorage.setItem("kharadhu-business", id); } catch {} change(); };
+  return el("div", {class: "shops", role: "group", "aria-label": "ވިޔަފާރި"}, [{id: "", name: "ހުރިހާ"}, ...openShops()].map(s =>
+    el("button", {type: "button", "aria-pressed": String(String(s.id) === shop), onclick: () => pick(String(s.id))}, s.name)));
+};
 const go = v => { view = v; draw(); scrollTo(0, 0); };
 const draw = () => {
   const tab = (v, name, text) => el("button", {type: "button", "aria-current": view === v && "page", onclick: () => go(v)}, icon(name), text);
@@ -443,7 +463,7 @@ const nothing = text => el("div", {class: "empty"}, icon("receipt"), el("p", {},
 const drawHome = async main => {
   const mine = ++run;
   let s;
-  try { s = await api("summary?month=" + month); }
+  try { s = await api(`summary?month=${month}&business=${shop}`); }
   catch (x) { if (mine === run && me) problem(main, x, () => drawHome(main)); return; }
   if (mine !== run || !main.isConnected) return;
   const move = m => { month = m; drawHome(main); };
@@ -451,12 +471,16 @@ const drawHome = async main => {
   const bars = (rows, key) => rows.map(r => {
     const i = el("i");
     i.style.width = Math.max(r.total / rows[0].total * 100, 1) + "%";
-    return el("button", {type: "button", class: "bar", onclick: () => { filter = {month, category: "", user: "", q: "", [key]: String(r.id)}; go("list"); }},
+    return el("button", {type: "button", class: "bar", onclick: () => {
+      if (key === "shop") { shop = String(r.id); try { localStorage.setItem("kharadhu-business", shop); } catch {} drawHome(main); scrollTo(0, 0); return; }
+      filter = {month, category: "", user: "", q: "", [key]: String(r.id)}; go("list");
+    }},
       el("span", {}, r.name), money(r.total), el("span", {class: "track"}, i));
   });
+  const showShops = !shop && openShops().length > 1 && s.businesses.length > 0;
   const next = shift(month, 1), prev = shift(month, -1);
   main.replaceChildren(
-    el("section", {class: "band"}, el("div", {class: "wrap"},
+    el("section", {class: "band"}, el("div", {class: "wrap"}, shopTabs(() => drawHome(main)),
       el("div", {class: "stepper"},
         el("button", {type: "button", class: "icon", "aria-label": monthName(prev), onclick: () => move(prev)}, icon("right")),
         el("h1", {}, monthName(month)),
@@ -471,7 +495,8 @@ const drawHome = async main => {
           return el("button", {type: "button", "aria-pressed": String(m.month === month), "aria-label": `${monthName(m.month)}: ${fmt(m.total)}`, onclick: () => move(m.month)},
             el("bdi", {dir: "ltr"}, m.total ? compact(m.total) : ""), i, el("span", {}, SHORT[+m.month.slice(5) - 1]));
         }))))),
-    s.count ? el("div", {class: "wrap cols" + (s.users.length ? "" : " one")},
+    s.count ? el("div", {class: "wrap cols" + (s.users.length || showShops ? "" : " one")},
+      showShops && el("section", {}, el("h2", {}, "ވިޔަފާރިތަކުގެ ގޮތުން"), bars(s.businesses, "shop")),
       el("section", {}, el("h2", {}, "ބާވަތްތަކުގެ ގޮތުން"), bars(s.categories, "category")),
       s.users.length > 0 && el("section", {}, el("h2", {}, "ރެކޯޑުކުރި ފަރާތް"), bars(s.users, "user")))
       : nothing("މި މަހު އެއްވެސް ޚަރަދެއް ރެކޯޑުކޮށްފައެއް ނެތް"));
@@ -484,7 +509,7 @@ const drawList = main => {
   const out = el("div", {class: "wrap"});
   let wait;
   const set = (k, v) => { filter[k] = v; load(); };
-  main.append(el("section", {class: "top"}, el("div", {class: "wrap"}, el("h1", {}, "ޚަރަދުތައް"), el("div", {class: "filters"},
+  main.append(el("section", {class: "top"}, el("div", {class: "wrap"}, shopTabs(() => { main.replaceChildren(); drawList(main); }), el("h1", {}, "ޚަރަދުތައް"), el("div", {class: "filters"},
     input("search", {type: "search", "data-dv": true, placeholder: "ހޯއްދަވާ", "aria-label": "ހޯއްދަވާ", value: filter.q, oninput: e => { clearTimeout(wait); wait = setTimeout(() => set("q", e.target.value.trim()), 300); }}),
     select("f-month", [["", "ހުރިހާ މަސްތައް"], ...months.map(m => [m, monthName(m)])], filter.month, {"aria-label": "މަސް", onchange: e => set("month", e.target.value)}),
     select("f-cat", [["", "ހުރިހާ ބާވަތެއް"], ...cats.map(c => [c.id, c.name])], filter.category, {"aria-label": "ބާވަތް", onchange: e => set("category", e.target.value)}),
@@ -492,14 +517,14 @@ const drawList = main => {
 
   const row = x => el("button", {type: "button", class: "row", onclick: () => openExpense(x)},
     x.receipts.length ? el("img", {class: "pic", src: "data:image/jpeg;base64," + x.thumb, alt: "ރަސީދު", loading: "lazy"}) : el("span", {class: "nopic"}, icon("receipt")),
-    el("span", {}, el("strong", {}, x.category), el("span", {class: "dim"}, [x.vendor || x.details, isAdmin() && x.user].filter(Boolean).join("، "))),
+    el("span", {}, el("strong", {}, x.category), el("span", {class: "dim"}, [!shop && shops.length > 1 && x.business, x.vendor || x.details, isAdmin() && x.user].filter(Boolean).join("، "))),
     el("span", {class: "amt"}, money(x.laari)));
 
   const load = async () => {
     const mine = ++run, box = el("div");
     let shown = 0, day = "";
     const page = async () => {
-      const r = await api("expenses?" + new URLSearchParams({...filter, offset: shown}));
+      const r = await api("expenses?" + new URLSearchParams({...filter, business: shop, offset: shown}));
       if (mine !== run || !out.isConnected) return;
       if (!shown) {
         out.replaceChildren(...(r.count ? [el("p", {class: "sum"}, el("span", {}, el("bdi", {}, r.count), " ރެކޯޑު"), el("span", {}, money(r.total), " ރުފިޔާ")), box]
@@ -550,10 +575,13 @@ const openExpense = x => {
   const slot = "draft-" + me.id;
   let draft = {};
   if (!x) try { draft = JSON.parse(store(slot)) || {}; } catch {}
-  const v = x ? {amount: (x.laari / 100).toFixed(2), spent_on: x.spent_on, category_id: x.category_id, vendor: x.vendor, details: x.details, method: x.method}
-    : {spent_on: today(), method: "cash", ...draft};
+  const v = x ? {business_id: x.business_id, amount: (x.laari / 100).toFixed(2), spent_on: x.spent_on, category_id: x.category_id, vendor: x.vendor, details: x.details, method: x.method}
+    : {business_id: shop, spent_on: today(), method: "cash", ...draft};
   const key = draft.key || Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, "0")).join("");
+  const places = [...openShops()];
+  if (x && !places.some(s => s.id === x.business_id)) places.push({id: x.business_id, name: x.business});
   const f = {
+    business_id: select("business", [...(places.length > 1 ? [["", "ޚިޔާރުކުރައްވާ"]] : []), ...places.map(s => [s.id, s.name])], places.length > 1 ? v.business_id : places[0]?.id),
     amount: input("amount", {dir: "ltr", inputmode: "decimal", placeholder: "0.00", value: v.amount || ""}),
     category_id: select("category", [["", "ޚިޔާރުކުރައްވާ"], ...cats.filter(c => c.active || c.id === x?.category_id).map(c => [c.id, c.name]), ["new", "+ އަމިއްލައަށް ލިޔުއްވާ"]], v.category_id),
     new_category: input("new-category", {maxlength: 60, "data-dv": true, value: v.new_category || ""}),
@@ -591,6 +619,7 @@ const openExpense = x => {
   const d = openForm({
     title: x ? "ޚަރަދު ބަދަލުކުރުން" : "އާ ޚަރަދެއް",
     parts: [
+      places.length > 1 && field("ވިޔަފާރި", f.business_id),
       field("ޢަދަދު", el("div", {class: "money"}, f.amount, el("span", {}, "ރުފިޔާ"))),
       field("ބާވަތް", f.category_id), typed,
       el("div", {class: "two"}, field("ތާރީޚު", f.spent_on), field("ފައިސާ ދެއްކި ގޮތް", f.method)),
@@ -628,7 +657,7 @@ const refresh = () => { const y = scrollY; draw(); requestAnimationFrame(() => s
 
 /* ---------- settings ---------- */
 const drawSettings = main => {
-  const left = el("section"), right = el("section");
+  const left = el("section"), right = el("section"), firms = el("section");
   const reload = async () => { await loadLists(); if (left.isConnected) lists(); };
   // Admins look after staff; only the super admin looks after admins.
   const mayEdit = p => isSuper() || p.id === me.id || p.role === "staff";
@@ -637,11 +666,15 @@ const drawSettings = main => {
     left.replaceChildren(
       el("div", {class: "head"}, el("h2", {}, "ޔޫޒަރުން"), el("button", {type: "button", class: "btn plain", onclick: () => openUser()}, icon("plus"), "އާ ޔޫޒަރެއް")),
       ...people.map(p => el(mayEdit(p) ? "button" : "div", {class: "item" + (p.active ? "" : " off"), ...(mayEdit(p) && {type: "button", onclick: () => openUser(p)})},
-        el("span", {}, p.name, " ", el("bdi", {class: "dim"}, p.username)), el("span", {class: "dim"}, ROLES[p.role] + (p.active ? "" : "، ހުއްޓުވިފައި")))));
+        el("span", {}, p.name, " ", el("bdi", {class: "dim"}, p.username)), el("span", {class: "dim"}, ROLES[p.role] + (p.role === "staff" && p.business && shops.length > 1 ? "، " + (shops.find(s => s.id === p.business)?.name || "") : "") + (p.active ? "" : "، ހުއްޓުވިފައި")))));
     right.replaceChildren(
       el("div", {class: "head"}, el("h2", {}, "ޚަރަދުގެ ބާވަތްތައް"), el("button", {type: "button", class: "btn plain", onclick: () => openCategory()}, icon("plus"), "އާ ބާވަތެއް")),
       ...cats.map(c => el("button", {type: "button", class: "item" + (c.active ? "" : " off"), onclick: () => openCategory(c)},
         el("span", {}, c.name), !c.active && el("span", {class: "dim"}, "ފޮރުވިފައި"))));
+    if (isSuper()) firms.replaceChildren(
+      el("div", {class: "head"}, el("h2", {}, "ވިޔަފާރިތައް"), el("button", {type: "button", class: "btn plain", onclick: () => openCategory(null, true)}, icon("plus"), "އާ ވިޔަފާރިއެއް")),
+      ...shops.map(s => el("button", {type: "button", class: "item" + (s.active ? "" : " off"), onclick: () => openCategory(s, true)},
+        el("span", {}, s.name), !s.active && el("span", {class: "dim"}, "ފޮރުވިފައި"))));
   };
   const openUser = p => {
     const self = p?.id === me.id;
@@ -649,26 +682,30 @@ const drawSettings = main => {
     const user = input("u-username", {dir: "ltr", autocapitalize: "none", spellcheck: "false", maxlength: 30, value: p?.username || "", disabled: !!p});
     const pass = input("u-password", {dir: "ltr", type: "text", autocomplete: "new-password", autocapitalize: "none", spellcheck: "false"});
     const role = select("u-role", Object.entries(ROLES).filter(([k]) => self ? k === me.role : k === "staff" || (k === "admin" && isSuper())), p?.role || "staff", {disabled: self || !isSuper()});
+    const place = select("u-business", [["", "ހުރިހާ ވިޔަފާރިއެއް"], ...shops.filter(s => s.active || s.id === p?.business).map(s => [s.id, s.name])], p?.business ?? "");
+    const placeField = field("ޚަރަދު ޖެހޭނެ ވިޔަފާރި", place), showPlace = () => placeField.hidden = role.value !== "staff" || shops.length < 2;
+    role.addEventListener("change", showPlace); showPlace();
     const active = check("u-active", "ލޮގިން ކުރުމުގެ ހުއްދަ އެބައޮތް", p ? p.active : true);
     openForm({
       title: p ? "ޔޫޒަރު ބަދަލުކުރުން" : "އާ ޔޫޒަރެއް",
       parts: [field("ނަން", name, keyboardButton()), field("ޔޫޒަރނޭމް (އިނގިރޭސިން)", user),
         !self && field(p ? "އާ ޕާސްވޯޑް (ބަދަލުކުރަން ބޭނުންނަމަ)" : "ޕާސްވޯޑް", pass),
-        field("ހުއްދަ", role), el("p", {class: "dim field"}, "މުވައްޒަފަށް ފެންނާނީ ހަމައެކަނި އަމިއްލައަށް ރެކޯޑުކުރާ ޚަރަދު. އެޑްމިނަށް ހުރިހާ ޚަރަދަކާއި މުވައްޒަފުން ބެލެހެއްޓޭނެ. އެޑްމިނުންނަށް ބަދަލު ގެނެވޭނީ ހަމައެކަނި ސުޕަރ އެޑްމިނަށް."),
+        field("ހުއްދަ", role), placeField, el("p", {class: "dim field"}, "މުވައްޒަފަށް ފެންނާނީ ހަމައެކަނި އަމިއްލައަށް ރެކޯޑުކުރާ ޚަރަދު. އެޑްމިނަށް ހުރިހާ ޚަރަދަކާއި މުވައްޒަފުން ބެލެހެއްޓޭނެ. އެޑްމިނުންނަށް ބަދަލު ގެނެވޭނީ ހަމައެކަނި ސުޕަރ އެޑްމިނަށް."),
         p && !self && active],
       save: async () => {
-        await api("users" + (p ? "/" + p.id : ""), {name: name.value, username: user.value, password: pass.value, role: role.value, active: active.querySelector("input").checked});
+        await api("users" + (p ? "/" + p.id : ""), {name: name.value, username: user.value, password: pass.value, role: role.value, business: place.value, active: active.querySelector("input").checked});
         if (self) me.name = name.value.trim();
         toast("ރައްކާކުރެވިއްޖެ");
         await reload();
       },
     });
   };
-  const openCategory = c => {
+  const openCategory = (c, firm) => {
+    const word = firm ? "ވިޔަފާރި" : "ބާވަތް", path = firm ? "businesses" : "categories";
     const name = input("c-name", {maxlength: 60, "data-dv": true, value: c?.name || ""}), active = check("c-active", "އާ ޚަރަދު ޖަހާއިރު ދައްކަންވީ", c ? c.active : true);
     openForm({
-      title: c ? "ބާވަތް ބަދަލުކުރުން" : "އާ ބާވަތެއް", parts: [field("ނަން", name, keyboardButton()), c && active],
-      save: async () => { await api("categories" + (c ? "/" + c.id : ""), {name: name.value, active: active.querySelector("input").checked}); toast("ރައްކާކުރެވިއްޖެ"); await reload(); },
+      title: c ? word + " ބަދަލުކުރުން" : firm ? "އާ ވިޔަފާރިއެއް" : "އާ ބާވަތެއް", parts: [field("ނަން", name, keyboardButton()), c && active],
+      save: async () => { await api(path + (c ? "/" + c.id : ""), {name: name.value, active: active.querySelector("input").checked}); toast("ރައްކާކުރެވިއްޖެ"); await reload(); },
     });
   };
   const openPassword = () => {
@@ -687,7 +724,7 @@ const drawSettings = main => {
       el("div", {class: "actions"}, el("button", {type: "button", class: "btn", onclick: openPassword}, "ޕާސްވޯޑް ބަދަލުކުރައްވާ"),
         el("button", {type: "button", class: "btn", onclick: async () => { try { await api("logout", {}); me = null; showLogin(); } catch (x) { toast(x.message); } }}, "ލޮގްއައުޓް"),
         isAdmin() && el("button", {type: "button", class: "btn", onclick: async e => { const b = e.currentTarget; b.disabled = true; try { await saveBackup(); } catch (x) { toast(x.message); } b.disabled = false; }}, "ހުރިހާ ޚަރަދެއް ޑައުންލޯޑުކުރައްވާ (Excel)")))),
-    isAdmin() && el("div", {class: "wrap cols"}, left, right) || "");
+    isAdmin() && el("div", {class: "wrap cols"}, left, isSuper() && firms, right) || "");
   lists();
 };
 
