@@ -2,7 +2,7 @@
 <html lang="dv" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1TIgAxTl1+sU0LsMzVQUD6Pz2A9gpOwogcXAr2k9Tt4='; style-src 'sha256-p73lbNPb9Du0Cpe2JoeyR0xMw1lEJZkPps3qlvxZR5U='; font-src data:; img-src 'self' data: blob:; connect-src https: http://127.0.0.1:*; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CB+gSSscTZlri4kguJldQ130lXysG9ZdzKk/n5byfxg='; style-src 'sha256-p73lbNPb9Du0Cpe2JoeyR0xMw1lEJZkPps3qlvxZR5U='; font-src data:; img-src 'self' data: blob:; connect-src https: http://127.0.0.1:*; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
@@ -176,7 +176,7 @@ const MONTHS = ["ޖެނުއަރީ", "ފެބްރުއަރީ", "މާރިޗު", "އ�
 const SHORT = ["ޖެނު", "ފެބް", "މާރި", "އޭޕް", "މެއި", "ޖޫން", "ޖުލަ", "އޮގަ", "ސެޕް", "އޮކް", "ނޮވެ", "ޑިސެ"];
 const DAYS = ["އާދީއްތަ", "ހޯމަ", "އަންގާރަ", "ބުދަ", "ބުރާސްފަތި", "ހުކުރު", "ހޮނިހިރު"];
 const METHODS = {cash: "ނަގުދު", transfer: "ޓްރާންސްފަރ", card: "ކާޑު", cheque: "ޗެކް"};
-const ROLES = {admin: "އެޑްމިން", staff: "މުވައްޒަފު"};
+const ROLES = {super: "ސުޕަރ އެޑްމިން", admin: "އެޑްމިން", staff: "މުވައްޒަފު"};
 const ERRORS = {
   network: "އިންޓަރނެޓް ކަނެކްޝަން ޗެކްކުރައްވާ",
   bad_login: "ޔޫޒަރނޭމް ނުވަތަ ޕާސްވޯޑް ރަނގަޅެއް ނޫން",
@@ -196,6 +196,7 @@ const ERRORS = {
   setup_code: "ސެޓަޕް ކޯޑު ރަނގަޅެއް ނޫން ނުވަތަ މުއްދަތު ހަމަވެއްޖެ",
   password_long: "ޕާސްވޯޑް މާ ދިގު",
   wrong_password: "މިހާރުގެ ޕާސްވޯޑް ރަނގަޅެއް ނޫން",
+  super_only: "އެޑްމިނުންގެ އެކައުންޓުތަކަށް ބަދަލު ގެނެވޭނީ ހަމައެކަނި ސުޕަރ އެޑްމިނަށް",
   own_account: "އަމިއްލަ އެކައުންޓުގެ މި ބަދަލު މިތަނުން ނުގެނެވޭނެ",
   missing: "މި ރެކޯޑެއް ނުފެނުނު",
   forbidden: "މިކަން ކުރުމުގެ ހުއްދައެއް ނެތް",
@@ -382,7 +383,7 @@ const openForm = ({title, parts, button = "ރައްކާކުރައްވާ", danger
 /* ---------- state and frame ---------- */
 let me = null, cats = [], people = [], view = "home", month = thisMonth(), run = 0;
 let filter = {month, category: "", user: "", q: ""};
-const isAdmin = () => me?.role === "admin";
+const isSuper = () => me?.role === "super", isAdmin = () => isSuper() || me?.role === "admin";
 const app = $("app");
 
 const openSetup = () => {
@@ -629,11 +630,13 @@ const refresh = () => { const y = scrollY; draw(); requestAnimationFrame(() => s
 const drawSettings = main => {
   const left = el("section"), right = el("section");
   const reload = async () => { await loadLists(); if (left.isConnected) lists(); };
+  // Admins look after staff; only the super admin looks after admins.
+  const mayEdit = p => isSuper() || p.id === me.id || p.role === "staff";
   const lists = () => {
     if (!isAdmin()) return;
     left.replaceChildren(
       el("div", {class: "head"}, el("h2", {}, "ޔޫޒަރުން"), el("button", {type: "button", class: "btn plain", onclick: () => openUser()}, icon("plus"), "އާ ޔޫޒަރެއް")),
-      ...people.map(p => el("button", {type: "button", class: "item" + (p.active ? "" : " off"), onclick: () => openUser(p)},
+      ...people.map(p => el(mayEdit(p) ? "button" : "div", {class: "item" + (p.active ? "" : " off"), ...(mayEdit(p) && {type: "button", onclick: () => openUser(p)})},
         el("span", {}, p.name, " ", el("bdi", {class: "dim"}, p.username)), el("span", {class: "dim"}, ROLES[p.role] + (p.active ? "" : "، ހުއްޓުވިފައި")))));
     right.replaceChildren(
       el("div", {class: "head"}, el("h2", {}, "ޚަރަދުގެ ބާވަތްތައް"), el("button", {type: "button", class: "btn plain", onclick: () => openCategory()}, icon("plus"), "އާ ބާވަތެއް")),
@@ -645,13 +648,13 @@ const drawSettings = main => {
     const name = input("u-name", {maxlength: 60, "data-dv": true, value: p?.name || ""});
     const user = input("u-username", {dir: "ltr", autocapitalize: "none", spellcheck: "false", maxlength: 30, value: p?.username || "", disabled: !!p});
     const pass = input("u-password", {dir: "ltr", type: "text", autocomplete: "new-password", autocapitalize: "none", spellcheck: "false"});
-    const role = select("u-role", Object.entries(ROLES), p?.role || "staff", {disabled: self});
+    const role = select("u-role", Object.entries(ROLES).filter(([k]) => self ? k === me.role : k === "staff" || (k === "admin" && isSuper())), p?.role || "staff", {disabled: self || !isSuper()});
     const active = check("u-active", "ލޮގިން ކުރުމުގެ ހުއްދަ އެބައޮތް", p ? p.active : true);
     openForm({
       title: p ? "ޔޫޒަރު ބަދަލުކުރުން" : "އާ ޔޫޒަރެއް",
       parts: [field("ނަން", name, keyboardButton()), field("ޔޫޒަރނޭމް (އިނގިރޭސިން)", user),
         !self && field(p ? "އާ ޕާސްވޯޑް (ބަދަލުކުރަން ބޭނުންނަމަ)" : "ޕާސްވޯޑް", pass),
-        field("ހުއްދަ", role), el("p", {class: "dim field"}, "މުވައްޒަފަށް ފެންނާނީ ހަމައެކަނި އަމިއްލައަށް ރެކޯޑުކުރާ ޚަރަދު. އެޑްމިނަށް ހުރިހާ ކަމެއް ކުރެވޭނެ."),
+        field("ހުއްދަ", role), el("p", {class: "dim field"}, "މުވައްޒަފަށް ފެންނާނީ ހަމައެކަނި އަމިއްލައަށް ރެކޯޑުކުރާ ޚަރަދު. އެޑްމިނަށް ހުރިހާ ޚަރަދަކާއި މުވައްޒަފުން ބެލެހެއްޓޭނެ. އެޑްމިނުންނަށް ބަދަލު ގެނެވޭނީ ހަމައެކަނި ސުޕަރ އެޑްމިނަށް."),
         p && !self && active],
       save: async () => {
         await api("users" + (p ? "/" + p.id : ""), {name: name.value, username: user.value, password: pass.value, role: role.value, active: active.querySelector("input").checked});
