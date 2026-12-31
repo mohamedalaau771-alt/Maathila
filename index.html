@@ -2,7 +2,7 @@
 <html lang="dv" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-biO19m6AjLRw55KrchZVyPAbdf0nyiNVpGCLkdOMLYs='; style-src 'sha256-p73lbNPb9Du0Cpe2JoeyR0xMw1lEJZkPps3qlvxZR5U='; font-src data:; img-src 'self' data: blob:; connect-src https: http://127.0.0.1:*; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1TIgAxTl1+sU0LsMzVQUD6Pz2A9gpOwogcXAr2k9Tt4='; style-src 'sha256-p73lbNPb9Du0Cpe2JoeyR0xMw1lEJZkPps3qlvxZR5U='; font-src data:; img-src 'self' data: blob:; connect-src https: http://127.0.0.1:*; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
@@ -410,7 +410,7 @@ const showLogin = () => {
       try { me = await api("login", {username: u.value, password: p.value}); await enter(); }
       catch (x) { err.textContent = x.message; } finally { go.disabled = false; }
     }}, field("ޔޫޒަރނޭމް", u), field("ޕާސްވޯޑް", p), go, err,
-      el("button", {type: "button", class: "btn plain field", onclick: openSetup}, "ސެޓަޕް ކޯޑެއް އެބައޮތް"))));
+      location.hash === "#setup" && el("button", {type: "button", class: "btn plain field", onclick: openSetup}, "ސެޓަޕް ކޯޑެއް އެބައޮތް"))));
 };
 
 const enter = async () => {
@@ -689,6 +689,8 @@ const drawSettings = main => {
 };
 
 /* ---------- start ---------- */
+// The setup-code button shows only when the address ends in #setup.
+addEventListener("hashchange", () => { if (!me && BASE && KEY && !document.querySelector("dialog")) showLogin(); });
 (async () => {
   if (!/^https:\/\/[\w.-]+$|^http:\/\/127\.0\.0\.1:\d+$/.test(BASE) || !KEY) {
     app.replaceChildren(el("div", {class: "empty"}, icon("gear"), el("h1", {}, "މާތިލަ ހަރަދު"), el("p", {}, "ސެޓަޕް އަދި ނިމިފައެއް ނެތް. config.js ގައި Supabase ގެ އެޑްރެހާއި ކީ ޖައްސަވާ.")));
